@@ -8,7 +8,6 @@ import {
   Maximize2,
   CheckCircle2,
   Download,
-  RotateCcw,
   Zap,
   ShieldCheck,
   Gem,
@@ -143,8 +142,8 @@ export default function ImageResizerPage() {
         format === "png"
           ? "image/png"
           : format === "webp"
-          ? "image/webp"
-          : "image/jpeg";
+            ? "image/webp"
+            : "image/jpeg";
 
       const getSize = (url: string) => {
         const base64 = url.split(",")[1] || "";
@@ -265,11 +264,10 @@ export default function ImageResizerPage() {
                 }
               }}
               onClick={() => fileInputRef.current?.click()}
-              className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-8 text-center transition ${
-                isDragging
+              className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-8 text-center transition ${isDragging
                   ? "border-blue-500 bg-blue-50"
                   : "border-gray-200 bg-slate-50/50 hover:border-blue-400 hover:bg-blue-50/30"
-              }`}
+                }`}
             >
               {result || sourceUrl ? (
                 <div className="flex w-full flex-col items-center">
