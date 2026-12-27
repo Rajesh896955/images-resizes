@@ -258,24 +258,24 @@ export default function AboutPage() {
                     </p>
                 </div>
 
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
                     {features.map((feature) => {
                         const Icon = feature.icon;
 
                         return (
                             <div
                                 key={feature.title}
-                                className="rounded-2xl border border-gray-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-lg"
+                                className="rounded-2xl border border-gray-200 bg-white p-3.5 transition hover:-translate-y-1 hover:shadow-lg sm:p-7"
                             >
-                                <div className="mb-5 inline-flex rounded-xl bg-blue-50 p-4 text-blue-600">
-                                    <Icon size={30} />
+                                <div className="mb-2.5 inline-flex rounded-xl bg-blue-50 p-2.5 text-blue-600 sm:mb-5 sm:p-4">
+                                    <Icon className="h-5 w-5 sm:h-7 sm:w-7" />
                                 </div>
 
-                                <h3 className="text-xl font-bold text-gray-900">
+                                <h3 className="text-sm font-bold text-gray-900 sm:text-xl">
                                     {feature.title}
                                 </h3>
 
-                                <p className="mt-3 text-sm leading-7 text-gray-600">
+                                <p className="mt-1.5 text-xs leading-5 text-gray-600 sm:mt-3 sm:text-sm sm:leading-7">
                                     {feature.description}
                                 </p>
                             </div>
