@@ -60,6 +60,8 @@ export default function ImageResizerPage() {
   const [height, setHeight] = useState<number>(600);
   const [keepRatio, setKeepRatio] = useState<boolean>(true);
   const [format, setFormat] = useState<OutputFormat>("jpg");
+  const [targetSize, setTargetSize] = useState<string>("");
+  const [sizeUnit, setSizeUnit] = useState<"KB" | "MB">("KB");
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ResizedResult | null>(null);
@@ -143,9 +145,42 @@ export default function ImageResizerPage() {
           : format === "webp"
           ? "image/webp"
           : "image/jpeg";
-      const dataUrl = canvas.toDataURL(mime, 0.92);
-      const base64 = dataUrl.split(",")[1] || "";
-      const sizeBytes = Math.round((base64.length * 3) / 4);
+
+      const getSize = (url: string) => {
+        const base64 = url.split(",")[1] || "";
+        return Math.round((base64.length * 3) / 4);
+      };
+
+      const parsedTarget = parseFloat(targetSize);
+      const targetBytes =
+        !isNaN(parsedTarget) && parsedTarget > 0
+          ? parsedTarget * (sizeUnit === "MB" ? 1024 * 1024 : 1024)
+          : null;
+
+      let dataUrl = canvas.toDataURL(mime, 0.92);
+      let sizeBytes = getSize(dataUrl);
+
+      if (targetBytes && format !== "png" && sizeBytes > targetBytes) {
+        let low = 0.05;
+        let high = 0.92;
+        let bestUrl = canvas.toDataURL(mime, low);
+        let bestSize = getSize(bestUrl);
+
+        for (let i = 0; i < 8; i++) {
+          const mid = (low + high) / 2;
+          const midUrl = canvas.toDataURL(mime, mid);
+          const midSize = getSize(midUrl);
+          if (midSize <= targetBytes) {
+            bestUrl = midUrl;
+            bestSize = midSize;
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+        dataUrl = bestUrl;
+        sizeBytes = bestSize;
+      }
 
       setResult({
         dataUrl,
@@ -230,29 +265,74 @@ export default function ImageResizerPage() {
                 }
               }}
               onClick={() => fileInputRef.current?.click()}
-              className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition ${
+              className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-8 text-center transition ${
                 isDragging
                   ? "border-blue-500 bg-blue-50"
                   : "border-gray-200 bg-slate-50/50 hover:border-blue-400 hover:bg-blue-50/30"
               }`}
             >
-              <CloudUpload className="mb-3 h-12 w-12 text-blue-600" />
-              <p className="text-xl font-bold text-slate-900">
-                Upload Your Image
-              </p>
-              <p className="mt-1 text-base text-slate-500">
-                Drag &amp; drop your image here
-              </p>
-              <button
-                type="button"
-                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-blue-700"
-              >
-                <FolderOpen className="h-5 w-5" />
-                Choose Image
-              </button>
-              <p className="mt-3 text-sm text-slate-400">
-                JPG, PNG, WEBP, BMP • Max 10 MB
-              </p>
+              {result || sourceUrl ? (
+                <div className="flex w-full flex-col items-center">
+                  <div className="flex max-h-64 w-full items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-white p-2">
+                    <img
+                      src={result ? result.dataUrl : sourceUrl!}
+                      alt={result ? "Resized image preview" : "Uploaded image preview"}
+                      className="max-h-56 w-auto rounded object-contain"
+                    />
+                  </div>
+                  <p className="mt-3 text-sm font-medium text-slate-600">
+                    {result
+                      ? `Resized: ${result.width} × ${result.height} px • ${formatBytes(result.sizeBytes)}`
+                      : `Original: ${origWidth} × ${origHeight} px`}
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        fileInputRef.current?.click();
+                      }}
+                      className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-white px-4 py-2 text-sm font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50"
+                    >
+                      <FolderOpen className="h-4 w-4" />
+                      Change Image
+                    </button>
+                    {result && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDownload();
+                        }}
+                        className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                      >
+                        <Download className="h-4 w-4" />
+                        Download
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <CloudUpload className="mb-3 h-12 w-12 text-blue-600" />
+                  <p className="text-xl font-bold text-slate-900">
+                    Upload Your Image
+                  </p>
+                  <p className="mt-1 text-base text-slate-500">
+                    Drag &amp; drop your image here
+                  </p>
+                  <button
+                    type="button"
+                    className="mt-5 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                  >
+                    <FolderOpen className="h-5 w-5" />
+                    Choose Image
+                  </button>
+                  <p className="mt-3 text-sm text-slate-400">
+                    JPG, PNG, WEBP, BMP • Max 10 MB
+                  </p>
+                </>
+              )}
               <input
                 ref={fileInputRef}
                 type="file"
@@ -341,6 +421,39 @@ export default function ImageResizerPage() {
                     )}
                   </div>
                 </div>
+
+                <div className="mt-4">
+                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                    Target File Size (Optional)
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      min={1}
+                      step="any"
+                      placeholder="e.g. 100"
+                      value={targetSize}
+                      onChange={(e) => setTargetSize(e.target.value)}
+                      className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
+                    />
+                    <select
+                      value={sizeUnit}
+                      onChange={(e) =>
+                        setSizeUnit(e.target.value as "KB" | "MB")
+                      }
+                      className="rounded-lg border border-gray-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 focus:border-blue-500 focus:outline-none"
+                    >
+                      <option value="KB">KB</option>
+                      <option value="MB">MB</option>
+                    </select>
+                  </div>
+                  {targetSize && format === "png" && (
+                    <p className="mt-1.5 text-xs text-amber-600">
+                      PNG is lossless — use JPG or WEBP to match a target file
+                      size.
+                    </p>
+                  )}
+                </div>
               </div>
 
               <button
@@ -360,69 +473,6 @@ export default function ImageResizerPage() {
             </div>
           )}
         </div>
-
-        {/* Preview & Download Card */}
-        {(result || sourceUrl) && (
-          <div className="mx-auto mt-6 max-w-5xl rounded-2xl border border-blue-100 bg-white p-5 shadow-md shadow-blue-900/5 sm:p-6 lg:p-8">
-            <h3 className="mb-4 text-base font-bold text-slate-900 lg:text-lg">
-              {result ? "Your Resized Image" : "Uploaded Image Preview"}
-            </h3>
-            <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-3">
-              <div className="flex min-h-[160px] items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-slate-50 p-3 md:col-span-2">
-                <img
-                  src={result ? result.dataUrl : sourceUrl!}
-                  alt="Image preview"
-                  className="max-h-56 rounded-lg object-contain"
-                />
-              </div>
-
-              <div className="flex flex-col gap-3">
-                {result && (
-                  <div className="mb-1 flex items-center justify-center gap-1.5 text-sm font-semibold text-emerald-600">
-                    <CheckCircle2 className="h-4 w-4" />
-                    Resize Successful!
-                  </div>
-                )}
-
-                {result ? (
-                  <button
-                    type="button"
-                    onClick={handleDownload}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-base font-semibold text-white transition hover:bg-blue-700"
-                  >
-                    <Download className="h-4 w-4" />
-                    Download Image
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleResize}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-base font-semibold text-white transition hover:bg-blue-700"
-                  >
-                    <Maximize2 className="h-4 w-4" />
-                    Resize Now
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-4 py-2.5 text-base font-semibold text-blue-600 transition hover:bg-blue-50"
-                >
-                  <RotateCcw className="h-4 w-4" />
-                  Reset
-                </button>
-
-                {result && (
-                  <p className="text-center text-sm text-slate-500">
-                    File Size: {formatBytes(result.sizeBytes)} ({result.width} ×{" "}
-                    {result.height} px)
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
       </section>
 
       {/* 4 Feature Cards */}
