@@ -112,19 +112,19 @@ export default function ToolsPage() {
         <main className="min-h-screen bg-gray-50">
 
             {/* Hero Section */}
-            <section className="bg-gradient-to-br from-blue-600 to-indigo-800 px-4 py-20 text-center text-white">
+            <section className="bg-gradient-to-br from-blue-600 to-indigo-800 px-3 py-10 text-center text-white sm:px-4 sm:py-20">
                 <div className="mx-auto max-w-4xl">
 
-                    <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/15 px-5 py-2 text-sm">
-                        <Sparkles size={16} />
+                    <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1.5 text-xs sm:mb-5 sm:gap-2 sm:px-5 sm:py-2 sm:text-sm">
+                        <Sparkles size={15} />
                         All Image Tools in One Place
                     </span>
 
-                    <h1 className="text-4xl font-bold leading-tight md:text-6xl">
+                    <h1 className="text-2xl font-bold leading-tight sm:text-4xl md:text-6xl">
                         Free Online Image Tools
                     </h1>
 
-                    <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-blue-100 md:text-lg">
+                    <p className="mx-auto mt-3 max-w-2xl text-xs leading-6 text-blue-100 sm:mt-6 sm:text-base sm:leading-8 md:text-lg">
                         Resize, compress, crop, and convert your images
                         with easy-to-use online tools. Choose the tool
                         you need and get started.
@@ -132,33 +132,33 @@ export default function ToolsPage() {
 
                     <Link
                         href="/image-resizer"
-                        className="mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3 font-semibold text-blue-700 transition hover:bg-blue-50"
+                        className="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 sm:mt-8 sm:px-7 sm:py-3 sm:text-base"
                     >
                         Start Resizing
-                        <ArrowRight size={18} />
+                        <ArrowRight size={17} />
                     </Link>
 
                 </div>
             </section>
 
             {/* Tools Grid */}
-            <section className="mx-auto max-w-7xl px-4 py-16">
+            <section className="mx-auto max-w-7xl px-3 py-8 sm:px-4 sm:py-16">
 
-                <div className="mb-10 text-center">
-                    <span className="font-semibold text-blue-600">
+                <div className="mb-6 text-center sm:mb-10">
+                    <span className="text-xs font-semibold text-blue-600 sm:text-base">
                         EXPLORE OUR TOOLS
                     </span>
 
-                    <h2 className="mt-3 text-3xl font-bold text-gray-900 md:text-4xl">
+                    <h2 className="mt-2 text-xl font-bold text-gray-900 sm:mt-3 sm:text-3xl md:text-4xl">
                         Choose Your Image Tool
                     </h2>
 
-                    <p className="mt-4 text-gray-600">
+                    <p className="mt-2 text-xs text-gray-600 sm:mt-4 sm:text-base">
                         Find the right tool for your image editing needs.
                     </p>
                 </div>
 
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
 
                     {tools.map((tool) => {
                         const Icon = tool.icon;
@@ -167,33 +167,33 @@ export default function ToolsPage() {
                             <Link
                                 key={tool.title}
                                 href={tool.href}
-                                className="group relative flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"
+                                className="group relative flex flex-col rounded-2xl border border-gray-200 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl sm:p-6"
                             >
 
                                 {tool.popular && (
-                                    <span className="absolute right-4 top-4 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
+                                    <span className="absolute right-3 top-3 rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-600 sm:right-4 sm:top-4 sm:px-3 sm:py-1 sm:text-xs">
                                         Popular
                                     </span>
                                 )}
 
                                 <div
-                                    className={`mb-5 flex h-14 w-14 items-center justify-center rounded-xl ${tool.color}`}
+                                    className={`mb-3 flex h-11 w-11 items-center justify-center rounded-xl sm:mb-5 sm:h-14 sm:w-14 ${tool.color}`}
                                 >
-                                    <Icon size={29} />
+                                    <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
                                 </div>
 
-                                <h3 className="mt-3 text-xl font-bold text-gray-900 transition group-hover:text-blue-600">
+                                <h3 className="mt-1 text-base font-bold text-gray-900 transition group-hover:text-blue-600 sm:mt-3 sm:text-xl">
                                     {tool.title}
                                 </h3>
 
-                                <p className="mt-3 flex-1 text-sm leading-7 text-gray-600">
+                                <p className="mt-1.5 flex-1 text-xs leading-5 text-gray-600 sm:mt-3 sm:text-sm sm:leading-7">
                                     {tool.description}
                                 </p>
 
-                                <div className="mt-6 flex items-center gap-2 font-semibold text-blue-600">
+                                <div className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-blue-600 sm:mt-6 sm:gap-2 sm:text-base">
                                     Use Tool
                                     <ArrowRight
-                                        size={17}
+                                        size={16}
                                         className="transition group-hover:translate-x-1"
                                     />
                                 </div>
@@ -206,20 +206,20 @@ export default function ToolsPage() {
             </section>
 
             {/* Benefits */}
-            <section className="border-y bg-white px-4 py-16">
+            <section className="border-y bg-white px-3 py-8 sm:px-4 sm:py-16">
                 <div className="mx-auto max-w-6xl">
 
-                    <div className="mb-12 text-center">
-                        <h2 className="text-3xl font-bold text-gray-900">
+                    <div className="mb-6 text-center sm:mb-12">
+                        <h2 className="text-xl font-bold text-gray-900 sm:text-3xl">
                             Why Use Our Online Tools?
                         </h2>
 
-                        <p className="mt-3 text-gray-600">
+                        <p className="mt-2 text-xs text-gray-600 sm:mt-3 sm:text-base">
                             Simple features designed to make image editing easier.
                         </p>
                     </div>
 
-                    <div className="grid gap-8 md:grid-cols-3">
+                    <div className="grid gap-5 sm:gap-8 md:grid-cols-3">
 
                         {benefits.map((benefit) => {
                             const Icon = benefit.icon;
@@ -229,15 +229,15 @@ export default function ToolsPage() {
                                     key={benefit.title}
                                     className="text-center"
                                 >
-                                    <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-                                        <Icon size={32} />
+                                    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 sm:mb-5 sm:h-16 sm:w-16">
+                                        <Icon className="h-6 w-6 sm:h-8 sm:w-8" />
                                     </div>
 
-                                    <h3 className="text-xl font-bold text-gray-900">
+                                    <h3 className="text-base font-bold text-gray-900 sm:text-xl">
                                         {benefit.title}
                                     </h3>
 
-                                    <p className="mt-3 leading-7 text-gray-600">
+                                    <p className="mt-1.5 text-xs leading-5 text-gray-600 sm:mt-3 sm:text-base sm:leading-7">
                                         {benefit.description}
                                     </p>
                                 </div>
@@ -249,24 +249,24 @@ export default function ToolsPage() {
             </section>
 
             {/* CTA */}
-            <section className="bg-gradient-to-r from-blue-600 to-indigo-700 px-4 py-16 text-center text-white">
+            <section className="bg-gradient-to-r from-blue-600 to-indigo-700 px-3 py-10 text-center text-white sm:px-4 sm:py-16">
 
                 <div className="mx-auto max-w-3xl">
-                    <h2 className="text-3xl font-bold md:text-4xl">
+                    <h2 className="text-xl font-bold sm:text-3xl md:text-4xl">
                         Ready to Edit Your Images?
                     </h2>
 
-                    <p className="mt-4 leading-7 text-blue-100">
+                    <p className="mt-2 text-xs leading-5 text-blue-100 sm:mt-4 sm:text-base sm:leading-7">
                         Choose your preferred tool and start resizing,
                         compressing, or converting images online.
                     </p>
 
                     <Link
                         href="/"
-                        className="mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3 font-semibold text-blue-700 transition hover:bg-blue-50"
+                        className="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 sm:mt-8 sm:px-7 sm:py-3 sm:text-base"
                     >
                         Explore Website
-                        <ArrowRight size={18} />
+                        <ArrowRight size={17} />
                     </Link>
                 </div>
 
