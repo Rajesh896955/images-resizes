@@ -18,17 +18,24 @@ import {
   ChevronDown,
   ChevronUp,
   Zap,
+  Loader2,
 } from "lucide-react";
 
 type OutputFormat = "jpg" | "png" | "jpeg" | "webp";
 
 interface CompressedResult {
-  dataUrl: string;
+  url: string;
   originalBytes: number;
   compressedBytes: number;
   reductionPercent: number;
   format: OutputFormat;
 }
+
+const QUALITY_PRESETS = [
+  { label: "Low", value: 30 },
+  { label: "Balanced", value: 70 },
+  { label: "High", value: 85 },
+] as const;
 
 const FAQS = [
   {
@@ -54,10 +61,16 @@ function formatBytes(bytes: number): string {
 
 export default function ImageCompressorPage() {
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
+  const [fileName, setFileName] = useState<string>("image");
+  const [dimensions, setDimensions] = useState<{ w: number; h: number } | null>(
+    null
+  );
   const [originalBytes, setOriginalBytes] = useState<number>(0);
   const [quality, setQuality] = useState<number>(70);
   const [format, setFormat] = useState<OutputFormat>("jpg");
   const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [isCompressing, setIsCompressing] = useState<boolean>(false);
+  const [showOriginal, setShowOriginal] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<CompressedResult | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -75,6 +88,7 @@ export default function ImageCompressorPage() {
       return;
     }
 
+    const baseName = file.name.replace(/\.[^/.]+$/, "") || "image";
     const url = URL.createObjectURL(file);
     const img = new window.Image();
     img.onload = () => {
@@ -82,8 +96,17 @@ export default function ImageCompressorPage() {
         if (prev) URL.revokeObjectURL(prev);
         return url;
       });
+      setFileName(baseName);
+      setDimensions({
+        w: img.naturalWidth || img.width,
+        h: img.naturalHeight || img.height,
+      });
       setOriginalBytes(file.size);
-      setResult(null);
+      setShowOriginal(false);
+      setResult((prev) => {
+        if (prev?.url) URL.revokeObjectURL(prev.url);
+        return null;
+      });
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
@@ -98,6 +121,7 @@ export default function ImageCompressorPage() {
       return;
     }
     setError(null);
+    setIsCompressing(true);
 
     const img = new window.Image();
     img.onload = () => {
@@ -105,7 +129,11 @@ export default function ImageCompressorPage() {
       canvas.width = img.naturalWidth || img.width;
       canvas.height = img.naturalHeight || img.height;
       const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+      if (!ctx) {
+        setIsCompressing(false);
+        setError("Could not initialize image processor.");
+        return;
+      }
 
       if (format === "jpg" || format === "jpeg") {
         ctx.fillStyle = "#ffffff";
@@ -119,33 +147,55 @@ export default function ImageCompressorPage() {
           : format === "webp"
           ? "image/webp"
           : "image/jpeg";
-      const dataUrl = canvas.toDataURL(mime, quality / 100);
-      const base64 = dataUrl.split(",")[1] || "";
-      const compressedBytes = Math.round((base64.length * 3) / 4);
-      const reductionPercent =
-        originalBytes > 0
-          ? Math.max(
-              0,
-              Math.round(((originalBytes - compressedBytes) / originalBytes) * 100)
-            )
-          : 0;
 
-      setResult({
-        dataUrl,
-        originalBytes,
-        compressedBytes,
-        reductionPercent,
-        format,
-      });
+      canvas.toBlob(
+        (blob) => {
+          setIsCompressing(false);
+          if (!blob) {
+            setError("Compression failed. Please try another format.");
+            return;
+          }
+          const compressedUrl = URL.createObjectURL(blob);
+          const compressedBytes = blob.size;
+          const reductionPercent =
+            originalBytes > 0
+              ? Math.round(
+                  ((originalBytes - compressedBytes) / originalBytes) * 100
+                )
+              : 0;
+
+          setShowOriginal(false);
+          setResult((prev) => {
+            if (prev?.url) URL.revokeObjectURL(prev.url);
+            return {
+              url: compressedUrl,
+              originalBytes,
+              compressedBytes,
+              reductionPercent,
+              format,
+            };
+          });
+        },
+        mime,
+        quality / 100
+      );
+    };
+    img.onerror = () => {
+      setIsCompressing(false);
+      setError("Failed to load image for compression.");
     };
     img.src = sourceUrl;
   };
 
   const handleReset = () => {
     if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+    if (result?.url) URL.revokeObjectURL(result.url);
     setSourceUrl(null);
+    setFileName("image");
+    setDimensions(null);
     setOriginalBytes(0);
     setResult(null);
+    setShowOriginal(false);
     setError(null);
     setQuality(70);
   };
@@ -153,8 +203,8 @@ export default function ImageCompressorPage() {
   const handleDownload = () => {
     if (!result) return;
     const a = document.createElement("a");
-    a.href = result.dataUrl;
-    a.download = `compressed-image.${result.format}`;
+    a.href = result.url;
+    a.download = `${fileName}-compressed.${result.format}`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -274,6 +324,22 @@ export default function ImageCompressorPage() {
                     onChange={(e) => setQuality(Number(e.target.value))}
                     className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-blue-100 accent-blue-600"
                   />
+                  <div className="mt-2.5 flex items-center gap-2">
+                    {QUALITY_PRESETS.map((preset) => (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => setQuality(preset.value)}
+                        className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${
+                          quality === preset.value
+                            ? "border-blue-600 bg-blue-50 text-blue-700"
+                            : "border-gray-200 bg-white text-slate-600 hover:bg-slate-50"
+                        }`}
+                      >
+                        {preset.label} ({preset.value}%)
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="mt-6">
@@ -299,16 +365,32 @@ export default function ImageCompressorPage() {
                       )
                     )}
                   </div>
+                  {format === "png" && (
+                    <p className="mt-2 text-xs text-amber-600">
+                      PNG is lossless — quality slider does not reduce PNG size.
+                      Use JPG or WEBP for smaller files.
+                    </p>
+                  )}
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={handleCompress}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                disabled={isCompressing}
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <Download className="h-5 w-5" />
-                Compress Image
+                {isCompressing ? (
+                  <>
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                    Compressing...
+                  </>
+                ) : (
+                  <>
+                    <Download className="h-5 w-5" />
+                    Compress Image
+                  </>
+                )}
               </button>
             </div>
           </div>
@@ -323,14 +405,49 @@ export default function ImageCompressorPage() {
         {/* Preview & Download Card */}
         {(result || sourceUrl) && (
           <div className="mx-auto mt-6 max-w-5xl rounded-2xl border border-blue-100 bg-white p-5 shadow-md shadow-blue-900/5 sm:p-6 lg:p-8">
-            <h3 className="mb-4 text-base font-bold text-slate-900 lg:text-lg">
-              {result ? "Your Compressed Image" : "Uploaded Image Preview"}
-            </h3>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-base font-bold text-slate-900 lg:text-lg">
+                  {result ? "Your Compressed Image" : "Uploaded Image Preview"}
+                </h3>
+                {dimensions && (
+                  <p className="text-xs text-slate-500">
+                    {fileName} • {dimensions.w} × {dimensions.h} px
+                  </p>
+                )}
+              </div>
+              {result && sourceUrl && (
+                <div className="inline-flex rounded-lg border border-gray-200 bg-slate-50 p-1 text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setShowOriginal(false)}
+                    className={`rounded-md px-3 py-1 transition ${
+                      !showOriginal
+                        ? "bg-white text-blue-600 shadow-sm"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    After
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowOriginal(true)}
+                    className={`rounded-md px-3 py-1 transition ${
+                      showOriginal
+                        ? "bg-white text-blue-600 shadow-sm"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    Before
+                  </button>
+                </div>
+              )}
+            </div>
             <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-3">
               <div className="relative flex min-h-[160px] items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-slate-50 p-3 md:col-span-2">
                 <img
-                  src={result ? result.dataUrl : sourceUrl!}
-                  alt="Compressed preview"
+                  src={result && !showOriginal ? result.url : sourceUrl!}
+                  alt={showOriginal ? "Original preview" : "Compressed preview"}
                   className="max-h-56 rounded-lg object-contain"
                 />
                 {originalBytes > 0 && (
@@ -348,16 +465,25 @@ export default function ImageCompressorPage() {
               <div className="flex flex-col gap-3">
                 {result && (
                   <div className="mb-1 text-center">
-                    <div className="inline-flex items-center gap-1.5 text-base font-semibold text-emerald-600">
-                      <CheckCircle2 className="h-5 w-5" />
-                      Compression Successful!
-                    </div>
-                    <p className="mt-1 text-sm text-slate-600">
-                      Your image size is reduced by{" "}
-                      <span className="font-bold text-emerald-600">
-                        {result.reductionPercent}%
-                      </span>
-                    </p>
+                    {result.reductionPercent > 0 ? (
+                      <>
+                        <div className="inline-flex items-center gap-1.5 text-base font-semibold text-emerald-600">
+                          <CheckCircle2 className="h-5 w-5" />
+                          Compression Successful!
+                        </div>
+                        <p className="mt-1 text-sm text-slate-600">
+                          Your image size is reduced by{" "}
+                          <span className="font-bold text-emerald-600">
+                            {result.reductionPercent}%
+                          </span>
+                        </p>
+                      </>
+                    ) : (
+                      <p className="text-sm font-medium text-amber-700">
+                        File size did not decrease. Try lowering quality or
+                        switching to JPG/WEBP.
+                      </p>
+                    )}
                   </div>
                 )}
 
