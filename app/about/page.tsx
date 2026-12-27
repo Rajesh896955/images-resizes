@@ -67,31 +67,26 @@ export default function AboutPage() {
         <main className="min-h-screen bg-white">
 
             {/* Hero Section */}
-            <section className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 px-4 py-20 text-white md:py-28">
+            <section className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 px-4 pt-8 pb-12 text-white md:py-24">
                 <div className="mx-auto max-w-5xl text-center">
 
-                    <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/15 px-5 py-2 text-sm font-medium">
-                        <Sparkles size={16} />
-                        About Our Platform
-                    </span>
-
-                    <h1 className="mb-6 text-4xl font-bold leading-tight md:text-6xl">
-                        Making Image Editing
+                    <h1 className="mb-4 text-2xl font-bold leading-tight sm:mb-6 sm:text-4xl md:text-6xl">
+                        <span className="whitespace-nowrap">Making Image Editing</span>
                         <span className="block text-blue-200">
                             Simple for Everyone
                         </span>
                     </h1>
 
-                    <p className="mx-auto max-w-3xl text-base leading-8 text-blue-100 md:text-xl">
+                    <p className="mx-auto max-w-3xl text-sm leading-6 text-blue-100 sm:text-base sm:leading-8 md:text-xl">
                         We provide simple and convenient online tools to
                         resize images, compress photos, and prepare digital
                         signatures without complicated software.
                     </p>
 
-                    <div className="mt-9 flex flex-wrap justify-center gap-4">
+                    <div className="mt-6 flex flex-wrap justify-center gap-3 sm:mt-9 sm:gap-4">
                         <Link
                             href="/"
-                            className="inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3 font-semibold text-blue-700 transition hover:bg-blue-50"
+                            className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 sm:px-7 sm:py-3 sm:text-base"
                         >
                             Explore Our Tools
                             <ArrowRight size={18} />
@@ -108,7 +103,7 @@ export default function AboutPage() {
             </section>
 
             {/* Introduction */}
-            <section className="mx-auto max-w-6xl px-4 py-20">
+            <section className="mx-auto max-w-6xl px-4 pt-8 pb-16 md:pt-12 md:pb-20">
                 <div className="grid items-center gap-12 md:grid-cols-2">
 
                     <div>
@@ -187,7 +182,7 @@ export default function AboutPage() {
             </section>
 
             {/* Mission and Vision */}
-            <section className="bg-gray-50 px-4 py-20">
+            <section className="bg-gray-50 px-4 pt-8 pb-16 md:pt-12 md:pb-20">
                 <div className="mx-auto max-w-6xl">
 
                     <div className="mb-12 text-center">
@@ -246,7 +241,7 @@ export default function AboutPage() {
             </section>
 
             {/* What We Offer */}
-            <section className="mx-auto max-w-6xl px-4 py-20">
+            <section className="mx-auto max-w-6xl px-4 pt-8 pb-16 md:pt-12 md:pb-20">
 
                 <div className="mb-12 text-center">
                     <span className="font-semibold text-blue-600">
@@ -290,7 +285,7 @@ export default function AboutPage() {
             </section>
 
             {/* Why Choose Us */}
-            <section className="bg-gray-50 px-4 py-20">
+            <section className="bg-gray-50 px-4 pt-8 pb-16 md:pt-12 md:pb-20">
                 <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
 
                     <div>
@@ -367,7 +362,7 @@ export default function AboutPage() {
             </section>
 
             {/* Contact CTA */}
-            <section className="border-t bg-white px-4 py-16">
+            <section className="border-t bg-white px-4 pt-8 pb-12 md:pt-10 md:pb-16">
                 <div className="mx-auto max-w-4xl text-center">
 
                     <h2 className="text-3xl font-bold text-gray-900">

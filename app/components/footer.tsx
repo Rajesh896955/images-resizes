@@ -8,10 +8,10 @@ export default async function Footer() {
     return (
         <footer className="bg-gray-800 text-gray-300">
             <Container>
-                <div className="grid gap-10 pt-8 pb-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-8 pt-8 pb-6 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
 
                     {/* Brand */}
-                    <div>
+                    <div className="col-span-2 sm:col-span-1">
                         <Link href="/" className="flex items-center gap-2">
                             <img
                                 src="/images/logo.avif"
@@ -55,7 +55,7 @@ export default async function Footer() {
                     </div>
 
                     {/* Contact */}
-                    <div>
+                    <div className="col-span-2 sm:col-span-1">
                         <h3 className="mb-4 text-base font-semibold text-white">Contact Us</h3>
                         <ul className="space-y-3 text-[16px] md:text-[17px] lg:text-[18px]">
                             <li>
