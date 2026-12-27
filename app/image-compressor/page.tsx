@@ -213,24 +213,24 @@ export default function ImageCompressorPage() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       {/* Hero Banner */}
-      <section className="bg-gradient-to-b from-blue-50 via-blue-50/50 to-white px-4 pb-10 pt-10 sm:px-6 lg:px-8 lg:pb-14 lg:pt-14">
+      <section className="bg-gradient-to-b from-blue-50 via-blue-50/50 to-white px-3 pb-6 pt-6 sm:px-6 sm:pb-10 sm:pt-10 lg:px-8 lg:pb-14 lg:pt-14">
         <div className="mx-auto max-w-5xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-4 py-1.5 text-xs font-bold tracking-wider text-blue-600 lg:text-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold tracking-wider text-blue-600 sm:px-4 sm:py-1.5 sm:text-xs lg:text-sm">
             <Zap className="h-3.5 w-3.5" />
             FREE ONLINE TOOL
           </span>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:mt-4 sm:text-5xl lg:text-6xl">
             Image <span className="text-blue-600">Compressor</span>
           </h1>
-          <p className="mt-3 text-lg font-semibold text-slate-800 lg:text-xl">
+          <p className="mt-2 text-base font-semibold text-slate-800 sm:mt-3 sm:text-lg lg:text-xl">
             Reduce image size without losing quality
           </p>
-          <p className="mx-auto mt-1.5 max-w-2xl text-sm text-slate-500 lg:text-base">
+          <p className="mx-auto mt-1 max-w-2xl text-xs text-slate-500 sm:mt-1.5 sm:text-sm lg:text-base">
             Compress your images quickly and easily. Save storage, speed up your
             website and share images faster.
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-6 text-sm font-medium text-slate-700">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-slate-700 sm:mt-5 sm:gap-6 sm:text-sm">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4 text-blue-600" />
               Fast Compression
@@ -247,8 +247,8 @@ export default function ImageCompressorPage() {
         </div>
 
         {/* Main Tool Card */}
-        <div className="mx-auto mt-10 max-w-5xl rounded-2xl border border-blue-100 bg-white p-5 shadow-lg shadow-blue-900/5 sm:p-8 lg:p-10">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
+        <div className="mx-auto mt-6 max-w-5xl rounded-2xl border border-blue-100 bg-white p-4 shadow-lg shadow-blue-900/5 sm:mt-10 sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 sm:gap-8 lg:gap-10">
             {/* Left: Upload Box */}
             <div
               onDragOver={(e) => {
@@ -264,27 +264,27 @@ export default function ImageCompressorPage() {
                 }
               }}
               onClick={() => fileInputRef.current?.click()}
-              className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition ${
+              className={`mx-auto flex w-full max-w-[260px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-3 py-3 text-center transition sm:max-w-none sm:px-6 sm:py-10 ${
                 isDragging
                   ? "border-blue-500 bg-blue-50"
                   : "border-gray-200 bg-slate-50/50 hover:border-blue-400 hover:bg-blue-50/30"
               }`}
             >
-              <CloudUpload className="mb-3 h-12 w-12 text-blue-600" />
-              <p className="text-xl font-bold text-slate-900">
+              <CloudUpload className="mb-1.5 h-7 w-7 text-blue-600 sm:mb-3 sm:h-12 sm:w-12" />
+              <p className="text-sm font-bold text-slate-900 sm:text-xl">
                 Upload Your Image
               </p>
-              <p className="mt-1 text-base text-slate-500">
+              <p className="mt-0.5 text-[11px] text-slate-500 sm:mt-1 sm:text-base">
                 Drag &amp; drop your image here
               </p>
               <button
                 type="button"
-                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700 sm:mt-5 sm:gap-2 sm:px-6 sm:py-3 sm:text-base"
               >
-                <FolderOpen className="h-5 w-5" />
+                <FolderOpen className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
                 Choose Image
               </button>
-              <p className="mt-3 text-sm text-slate-400">
+              <p className="mt-1.5 text-[11px] text-slate-400 sm:mt-3 sm:text-sm">
                 JPG, PNG, WEBP • Max 10 MB
               </p>
               <input
@@ -302,12 +302,12 @@ export default function ImageCompressorPage() {
             {/* Right: Compression Settings */}
             <div className="flex flex-col justify-between">
               <div>
-                <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-                  <Settings className="h-5 w-5 text-blue-600" />
+                <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 sm:text-lg">
+                  <Settings className="h-4 w-4 text-blue-600 sm:h-5 sm:w-5" />
                   Compression Settings
                 </h2>
 
-                <div className="mt-5">
+                <div className="mt-4 sm:mt-5">
                   <div className="mb-2 flex items-center justify-between">
                     <label className="text-sm font-semibold text-slate-700">
                       Quality
@@ -342,16 +342,16 @@ export default function ImageCompressorPage() {
                   </div>
                 </div>
 
-                <div className="mt-6">
+                <div className="mt-4 sm:mt-6">
                   <p className="mb-2 text-sm font-semibold text-slate-700">
                     Output Format
                   </p>
-                  <div className="flex flex-wrap items-center gap-5">
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-5">
                     {(["jpg", "png", "jpeg", "webp"] as OutputFormat[]).map(
                       (fmt) => (
                         <label
                           key={fmt}
-                          className="flex cursor-pointer items-center gap-2 text-base uppercase text-slate-700"
+                          className="flex cursor-pointer items-center gap-1.5 text-sm uppercase text-slate-700 sm:gap-2 sm:text-base"
                         >
                           <input
                             type="radio"
@@ -378,7 +378,7 @@ export default function ImageCompressorPage() {
                 type="button"
                 onClick={handleCompress}
                 disabled={isCompressing}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:mt-6 sm:px-5 sm:py-3.5 sm:text-base"
               >
                 {isCompressing ? (
                   <>
@@ -404,10 +404,10 @@ export default function ImageCompressorPage() {
 
         {/* Preview & Download Card */}
         {(result || sourceUrl) && (
-          <div className="mx-auto mt-6 max-w-5xl rounded-2xl border border-blue-100 bg-white p-5 shadow-md shadow-blue-900/5 sm:p-6 lg:p-8">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="mx-auto mt-4 max-w-5xl rounded-2xl border border-blue-100 bg-white p-4 shadow-md shadow-blue-900/5 sm:mt-6 sm:p-6 lg:p-8">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-4 sm:gap-3">
               <div>
-                <h3 className="text-base font-bold text-slate-900 lg:text-lg">
+                <h3 className="text-sm font-bold text-slate-900 sm:text-base lg:text-lg">
                   {result ? "Your Compressed Image" : "Uploaded Image Preview"}
                 </h3>
                 {dimensions && (
@@ -443,7 +443,7 @@ export default function ImageCompressorPage() {
                 </div>
               )}
             </div>
-            <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-3 sm:gap-6">
               <div className="relative flex min-h-[160px] items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-slate-50 p-3 md:col-span-2">
                 <img
                   src={result && !showOriginal ? result.url : sourceUrl!}
@@ -491,7 +491,7 @@ export default function ImageCompressorPage() {
                   <button
                     type="button"
                     onClick={handleDownload}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-base font-semibold text-white transition hover:bg-blue-700"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 sm:py-3 sm:text-base"
                   >
                     <Download className="h-4 w-4" />
                     Download Image
@@ -500,7 +500,7 @@ export default function ImageCompressorPage() {
                   <button
                     type="button"
                     onClick={handleCompress}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-base font-semibold text-white transition hover:bg-blue-700"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 sm:py-3 sm:text-base"
                   >
                     <Download className="h-4 w-4" />
                     Compress Now
@@ -510,7 +510,7 @@ export default function ImageCompressorPage() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-4 py-2.5 text-base font-semibold text-blue-600 transition hover:bg-blue-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-4 py-2 text-sm font-semibold text-blue-600 transition hover:bg-blue-50 sm:py-2.5 sm:text-base"
                 >
                   <RotateCcw className="h-4 w-4" />
                   Compress Another
@@ -522,63 +522,63 @@ export default function ImageCompressorPage() {
       </section>
 
       {/* 4 Feature Cards */}
-      <section className="px-4 py-6 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          <div className="flex items-center gap-3.5 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-              <Rocket className="h-5 w-5" />
+      <section className="px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-6">
+          <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3 shadow-sm sm:gap-3.5 sm:p-4">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 sm:h-11 sm:w-11">
+              <Rocket className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div>
-              <p className="text-base font-bold text-slate-900">Super Fast</p>
-              <p className="text-sm text-slate-500">Compress in seconds</p>
+              <p className="text-sm font-bold text-slate-900 sm:text-base">Super Fast</p>
+              <p className="text-xs text-slate-500 sm:text-sm">Compress in seconds</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3.5 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-              <ShieldCheck className="h-5 w-5" />
+          <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3 shadow-sm sm:gap-3.5 sm:p-4">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 sm:h-11 sm:w-11">
+              <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div>
-              <p className="text-base font-bold text-slate-900">100% Secure</p>
-              <p className="text-sm text-slate-500">Your files are safe</p>
+              <p className="text-sm font-bold text-slate-900 sm:text-base">100% Secure</p>
+              <p className="text-xs text-slate-500 sm:text-sm">Your files are safe</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3.5 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-              <Gem className="h-5 w-5" />
+          <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3 shadow-sm sm:gap-3.5 sm:p-4">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 sm:h-11 sm:w-11">
+              <Gem className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div>
-              <p className="text-base font-bold text-slate-900">High Quality</p>
-              <p className="text-sm text-slate-500">No quality loss</p>
+              <p className="text-sm font-bold text-slate-900 sm:text-base">High Quality</p>
+              <p className="text-xs text-slate-500 sm:text-sm">No quality loss</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3.5 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-              <MonitorSmartphone className="h-5 w-5" />
+          <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3 shadow-sm sm:gap-3.5 sm:p-4">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 sm:h-11 sm:w-11">
+              <MonitorSmartphone className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
             <div>
-              <p className="text-base font-bold text-slate-900">
+              <p className="text-sm font-bold text-slate-900 sm:text-base">
                 Works Everywhere
               </p>
-              <p className="text-sm text-slate-500">Desktop &amp; Mobile</p>
+              <p className="text-xs text-slate-500 sm:text-sm">Desktop &amp; Mobile</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* How It Works */}
-      <section className="px-4 pb-10 pt-6 sm:px-6 lg:px-8 lg:pb-12 lg:pt-8">
+      <section className="px-3 pb-6 pt-4 sm:px-6 sm:pb-10 sm:pt-6 lg:px-8 lg:pb-12 lg:pt-8">
         <div className="mx-auto max-w-5xl text-center">
-          <h2 className="text-2xl font-extrabold text-slate-900 lg:text-3xl">
+          <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl lg:text-3xl">
             How It Works
           </h2>
-          <p className="mt-1.5 text-sm text-slate-500 lg:text-base">
+          <p className="mt-1 text-xs text-slate-500 sm:mt-1.5 sm:text-sm lg:text-base">
             Compress your image in 3 simple steps
           </p>
 
-          <div className="mt-8 grid grid-cols-1 items-center gap-6 sm:grid-cols-5">
+          <div className="mt-5 grid grid-cols-1 items-center gap-4 sm:mt-8 sm:grid-cols-5 sm:gap-6">
             <div className="flex flex-col items-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-blue-600 lg:h-16 lg:w-16">
                 <Upload className="h-6 w-6 lg:h-7 lg:w-7" />
@@ -627,30 +627,30 @@ export default function ImageCompressorPage() {
       </section>
 
       {/* FAQ */}
-      <section className="px-4 pb-12 pt-4 sm:px-6 lg:px-8 lg:pb-16 lg:pt-6">
+      <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12 sm:pt-4 lg:px-8 lg:pb-16 lg:pt-6">
         <div className="mx-auto max-w-5xl">
-          <h2 className="text-center text-2xl font-extrabold text-slate-900 lg:text-3xl">
+          <h2 className="text-center text-xl font-extrabold text-slate-900 sm:text-2xl lg:text-3xl">
             Frequently Asked Questions
           </h2>
-          <div className="mt-6 divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white">
+          <div className="mt-4 divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white sm:mt-6">
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={item.q} className="px-5 py-4 lg:px-6 lg:py-5">
+                <div key={item.q} className="px-4 py-3 sm:px-5 sm:py-4 lg:px-6 lg:py-5">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between text-left text-base font-semibold text-slate-900"
+                    className="flex w-full items-center justify-between text-left text-sm font-semibold text-slate-900 sm:text-base"
                   >
                     <span>{item.q}</span>
                     {isOpen ? (
-                      <ChevronUp className="h-5 w-5 shrink-0 text-slate-500" />
+                      <ChevronUp className="h-4 w-4 shrink-0 text-slate-500 sm:h-5 sm:w-5" />
                     ) : (
-                      <ChevronDown className="h-5 w-5 shrink-0 text-slate-500" />
+                      <ChevronDown className="h-4 w-4 shrink-0 text-slate-500 sm:h-5 sm:w-5" />
                     )}
                   </button>
                   {isOpen && (
-                    <p className="mt-2.5 text-base leading-relaxed text-slate-600">
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:mt-2.5 sm:text-base">
                       {item.a}
                     </p>
                   )}
